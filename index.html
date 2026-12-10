@@ -3120,16 +3120,17 @@ const NSTOP = {
   mode: 'idle',                     /* idle | near(내 위치) | stop(고른 정류장) */
   sel: null, denied: false, all: null
 };
-const NS_DEF = { lat: 35.9048, lng: 127.1620 };   /* 나주시청 일대 — 위치를 못 받을 때 */
-const NS_CITY = '35010';                          /* 나주 정류장은 전주시 BIS(35010) TAGO cityCode로 조회된다 */
+const NS_DEF = { lat: 35.01590, lng: 126.71083 };   /* 나주시청 일대 — 위치를 못 받을 때 */
+const NS_CITY = '36040';                          /* 나주시 TAGO cityCode = 36040 */
 const NS_DEF_LABEL = '나주시청 일대';
 /* 주요 거점 칩 — 화면에는 알기 쉬운 이름을, 조회에는 TAGO 정류장 이름을 쓴다 */
 const NS_HUBS = [
-  { t:'삼례터미널', ns:['삼례터미널'] },
-  { t:'고산터미널', ns:['고산터미널'] },
-  { t:'봉동읍', ns:['봉동읍생활복지센터','봉동'] },
-  { t:'전북도립미술관', ns:['전북도립미술관'] },
-  { t:'이서면(혁신도시)', ns:['지방자치인재개발원'] }
+  { t:'나주역', ns:['나주역'] },
+  { t:'나주터미널', ns:['나주터미널(상행)','나주터미널(하행)'] },
+  { t:'빛가람동', ns:['빛가람동행정복지센터'] },
+  { t:'영산포', ns:['영산포터미널','영산포터미널(상행)','영산포터미널(하행)'] },
+  { t:'남평', ns:['남평시장입구','남평농협'] },
+  { t:'다시', ns:['다시터미널'] }
 ];
 const nsEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const nsPad = n => (n < 10 ? '0' : '') + n;
@@ -4467,7 +4468,7 @@ renderCity = function(){
            <table class="xtab ct"><thead><tr><th>노선</th><th>기점 → 종점</th><th>첫차</th><th>막차</th><th>지도</th></tr></thead>
              <tbody>${jjRouteRows()}</tbody></table>
          </div></div>
-         <p class="bnote">첫차·막차는 국가대중교통정보센터(TAGO) 전주시(35010) 노선 정보 기준입니다(나주 읍면 노선은 전주 BIS에 함께 등록). 노선도를 누르면 정류장 순서와 위치, 지금 운행 중인 버스 위치를 볼 수 있어요.</p>`);
+         <p class="bnote">첫차·막차는 국가대중교통정보센터(TAGO) 나주시(36040) 노선 정보 기준입니다. 노선도를 누르면 정류장 순서와 위치, 지금 도착하는 버스까지 볼 수 있습니다.</p>`);
   nstopBind();
 };
 function term2Card(t){
@@ -4513,7 +4514,7 @@ renderInter = function(){
   if (!el.list.innerHTML.trim()){
     el.list.innerHTML = `<section class="xcard"><div style="padding:14px 15px">
       <h2 class="xh2" style="margin:0 0 8px">나주 시외버스 안내</h2>
-      <p class="bnote" style="margin:0 0 10px">나주터미널·나주터미널에서 전주·대전·서울·광주 방면 시외버스가 섭니다. 배차·잔여석은 버스타고·코버스에서 확인하세요.</p>
+      <p class="bnote" style="margin:0 0 10px">나주터미널과 빛가람동시외버스정류소에서 광주·목포·영암 방면 시외버스가 섭니다. 배차·잔여석은 버스타고·코버스에서 확인하세요.</p>
       <div class="acts"><a class="btn solid" href="https://www.bustago.or.kr" target="_blank" rel="noopener">버스타고 시간표</a>
       <a class="btn" href="https://www.kobus.co.kr" target="_blank" rel="noopener">코버스 예매</a></div>
     </div></section>` + `<p class="bnote" style="padding:10px 4px 0">나주 시내버스 52개 노선의 정류장·실시간 도착은 위 ‘시내버스’ 목록에서 확인할 수 있습니다.</p>`;
