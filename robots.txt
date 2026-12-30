@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seosan-info.github.io/naju/sitemap.xml
+Sitemap: https://today-local.com/naju/sitemap.xml
